@@ -1,10 +1,10 @@
 #include "shell.h"
 
 /**
- * read_line - reads a line from standard input
- * @interactive: non-zero if stdin is a terminal
+ * read_line - reads a single command line from standard input
+ * @interactive: non-zero when stdin is a terminal
  *
- * Return: allocated line string without trailing newline, or NULL on EOF
+ * Return: allocated line without trailing newline, or NULL on EOF
  */
 char *read_line(int interactive)
 {
