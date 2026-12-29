@@ -1,0 +1,22 @@
+.TH HSH 1 "December 2026" "Holberton School" "User Commands"
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B hsh
+.SH DESCRIPTION
+.B hsh
+reads commands from standard input in interactive or non-interactive mode and executes them.
+Commands may be supplied with a full path or resolved through the
+.B PATH
+environment variable once integrated.
+.SH BUILTINS
+.TP
+.B exit
+Exits the shell.
+.TP
+.B env
+Prints the current environment variables.
+.SH EXIT STATUS
+Returns the exit status of the last executed command, or 0 on normal termination.
+.SH AUTHORS
+Sarah Aldajani and Joud Naseer.
