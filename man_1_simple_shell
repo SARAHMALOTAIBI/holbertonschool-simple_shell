@@ -8,7 +8,7 @@ hsh \- simple UNIX command interpreter
 reads commands from standard input in interactive or non-interactive mode and executes them.
 Commands may be supplied with a full path or resolved through the
 .B PATH
-environment variable once integrated.
+environment variable.
 .SH BUILTINS
 .TP
 .B exit
