@@ -1,21 +1,20 @@
 #include "shell.h"
 
 /**
- * execute_cmd - forks and runs a command with environ
- * @cmd: trimmed command path
+ * execute_cmd - forks and executes a command with arguments and environ
+ * @args: NULL-terminated argument vector
  * @prog_name: shell executable name (argv[0])
  * @line_num: current command line number
  *
  * Return: exit status of the child process, or 127 on exec failure
  */
-int execute_cmd(char *cmd, char *prog_name, int line_num)
+int execute_cmd(char **args, char *prog_name, int line_num)
 {
 	pid_t pid;
 	int status = 0;
-	char *argv[2];
 
-	argv[0] = cmd;
-	argv[1] = NULL;
+	if (args == NULL || args[0] == NULL)
+		return (0);
 
 	fflush(stdout);
 	fflush(stderr);
@@ -29,8 +28,8 @@ int execute_cmd(char *cmd, char *prog_name, int line_num)
 
 	if (pid == 0)
 	{
-		execve(cmd, argv, environ);
-		fprintf(stderr, "%s: %d: %s: not found\n", prog_name, line_num, cmd);
+		execve(args[0], args, environ);
+		fprintf(stderr, "%s: %d: %s: not found\n", prog_name, line_num, args[0]);
 		fflush(stderr);
 		_exit(127);
 	}

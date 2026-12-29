@@ -1,16 +1,16 @@
 #include "shell.h"
 
 /**
- * main - entry point for simple shell 0.1
+ * main - entry point for simple shell
  * @ac: unused argument count
  * @av: argument vector
  *
- * Return: exit status of the last command
+ * Return: exit status of the last executed command
  */
 int main(int ac, char **av)
 {
 	char *line = NULL;
-	char *cmd;
+	char **args = NULL;
 	int status = 0;
 	int line_num = 0;
 	int interactive;
@@ -24,9 +24,10 @@ int main(int ac, char **av)
 		if (line == NULL)
 			break;
 		line_num++;
-		cmd = trim_spaces(line);
-		if (cmd != NULL && *cmd != '\0')
-			status = execute_cmd(cmd, av[0], line_num);
+		args = split_line(line);
+		if (args != NULL && args[0] != NULL)
+			status = execute_cmd(args, av[0], line_num);
+		free(args);
 		free(line);
 		line = NULL;
 	}
