@@ -8,8 +8,7 @@
  */
 char **split_line(char *line)
 {
-	char **args;
-	char *token;
+	char **args, **tmp, *token;
 	size_t bufsize = 64, i = 0;
 
 	if (line == NULL)
@@ -25,8 +24,6 @@ char **split_line(char *line)
 		args[i++] = token;
 		if (i >= bufsize - 1)
 		{
-			char **tmp;
-
 			bufsize *= 2;
 			tmp = realloc(args, sizeof(char *) * bufsize);
 			if (tmp == NULL)
@@ -40,4 +37,13 @@ char **split_line(char *line)
 	}
 	args[i] = NULL;
 	return (args);
+}
+
+/**
+ * free_args - frees the argument pointer array allocated by split_line
+ * @args: argument array to free
+ */
+void free_args(char **args)
+{
+	free(args);
 }

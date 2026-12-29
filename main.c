@@ -1,7 +1,7 @@
 #include "shell.h"
 
 /**
- * main - entry point for simple shell
+ * main - entry point for simple shell 0.2
  * @ac: unused argument count
  * @av: argument vector
  *
@@ -27,7 +27,7 @@ int main(int ac, char **av)
 		args = split_line(line);
 		if (args != NULL && args[0] != NULL)
 			status = execute_cmd(args, av[0], line_num);
-		free(args);
+		free_args(args);
 		free(line);
 		line = NULL;
 	}

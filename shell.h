@@ -11,7 +11,9 @@
 extern char **environ;
 
 char *read_line(int interactive);
+char *trim_spaces(char *line);
 char **split_line(char *line);
+void free_args(char **args);
 int execute_cmd(char **args, char *prog_name, int line_num);
 
 #endif /* SHELL_H */
