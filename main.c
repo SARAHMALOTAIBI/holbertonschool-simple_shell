@@ -10,7 +10,7 @@
 int main(int ac, char **av)
 {
 	char *line = NULL;
-	char **args = NULL;
+	char *argv[2];
 	int status = 0;
 	int line_num = 0;
 	int interactive;
@@ -24,10 +24,12 @@ int main(int ac, char **av)
 		if (line == NULL)
 			break;
 		line_num++;
-		args = split_line(line);
-		if (args != NULL && args[0] != NULL)
-			status = execute_cmd(args, av[0], line_num);
-		free_args(args);
+		if (line[0] != '\0')
+		{
+			argv[0] = line;
+			argv[1] = NULL;
+			status = execute_cmd(argv, av[0], line_num);
+		}
 		free(line);
 		line = NULL;
 	}
